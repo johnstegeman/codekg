@@ -1,0 +1,32 @@
+[project]
+name = "codekg"
+version = "0.1.0"
+description = "Build a codebase knowledge graph from repository structure and history."
+readme = "README.md"
+authors = [
+    { email = "john.stegeman@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "neo4j>=6.1.0",
+    "pydantic>=2.13.3",
+    "pydantic-settings>=2.14.0",
+    "typer>=0.24.2",
+]
+
+[project.scripts]
+codekg = "codekg:main"
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "--cov=codekg --cov-report=term-missing"
+testpaths = ["tests"]
